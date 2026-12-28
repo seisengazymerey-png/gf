@@ -334,7 +334,7 @@ const fpts=new T.Points(fw,new T.ShaderMaterial({uniforms:fu,transparent:true,de
         b=lk.z*(1.-soft(h/1.5))*(tm.w>0.?1.-still:1.)*(.9+.1*sin(t*3.+sd*6.28));hot=.35*(1.-k)+.04;
         if(lk.y>.5)b*=k;else z=1.+.7*(1.-k);
       }else{float u=now/tm.z;b=lk.z*(1.-soft((u-.35)/.65))*mix(1.,.75+.25*sin(t*16.+sd*50.),smoothstep(.55,.9,u));hot=.75*exp(-2.6*now);}
-      b*=smoothstep(0.,.05,a);
+      b*=smoothstep(0.,.05,a);if(lk.x>1.5){float w=smoothstep(.05,.9,now);b*=mix(.09,1.,w);hot*=w;z*=mix(.7,1.,w);}
     }
     c=mix(col,vec3(1.),hot);
     vec4 m=modelViewMatrix*vec4(p,position.z,1.);gl_Position=b>.002?projectionMatrix*m:vec4(2.,2.,2.,1.);
