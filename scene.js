@@ -342,12 +342,14 @@ function frame(now){
 }
 addEventListener('resize',layout);layout();
 gl.compile(world,cam);
-requestAnimationFrame(n=>{last=n;requestAnimationFrame(frame);$('veil').classList.add('off');setTimeout(()=>rain(240),calm?0:500)});
+gl.shadowMap.needsUpdate=true;gl.render(world,cam);
+// комната готова и ждёт, пока гостья нажмёт «да»
+window.gate.then(()=>requestAnimationFrame(n=>{last=n;requestAnimationFrame(frame);$('veil').classList.add('off');$('veil').inert=true;for(const i of ['tEnv','tCake','tPop'])$(i).inert=false;setTimeout(()=>rain(240),calm?0:500)}));
 }
 
 // форма пламени нужна до сборки сцены
 const allFlames=[];let flameG,flameM;
-const fail=()=>{$('veil').textContent='Этот браузер не смог показать 3D. Открытка ждёт в обычном Chrome или Safari.';$('tEnv').remove();setTimeout(()=>{$('veil').style.opacity=.0;$('veil').style.pointerEvents='none';$('letter').showModal();$('close').remove()},2500)};
+const fail=()=>window.gate.then(()=>{$('veil').textContent='Этот браузер не смог показать 3D. Открытка ждёт в обычном Chrome или Safari.';$('tEnv').remove();setTimeout(()=>{$('veil').style.opacity=.0;$('veil').style.pointerEvents='none';$('letter').showModal();$('close').remove()},2500)});
 if(!T)fail();else{
   flameG=new T.LatheGeometry([[0,-.16],[.045,-.13],[.07,-.07],[.065,0],[.04,.09],[.016,.17],[0,.22]].map(p=>new T.Vector2(...p)),14);flameM=new T.MeshBasicMaterial({color:new T.Color('#ffd98a').multiplyScalar(1.6),toneMapped:false});
   // надпись на торте рисуется шрифтом, поэтому сначала ждём его (но не дольше 3 секунд)
