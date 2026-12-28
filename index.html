@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>С Новым годом</title>
+<meta name="claude:search" content="Новогодняя 3D-открытка: уютная комната, вид из-за стола. Сначала подарок с личиком спрашивает, готова ли ты, и кнопка «нет» уменьшается. В комнате стоят фото в рамках и радио, за окном салют. На столе торт с надписью «С Новым годом!», конверт с письмом и хлопушка, вокруг ёлка, камин и окно со снегом. Комнату можно поворачивать, конверт открывается, свечи задуваются, хлопушка стреляет конфетти. Interactive 3D New Year greeting card.">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Marck+Script&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#2a0b15;color:#fff0da;font:22px/1.45 "Marck Script","Segoe Script",cursive}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.hot{cursor:pointer}
+/* вход: зимняя ночь и подарок, который ждёт ответа */
+#veil{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,22px);padding:20px;text-align:center;overflow:hidden;background:radial-gradient(130% 46% at 50% 108%,#eef3ff 0 58%,#c3d0f2 78%,#0000 79%),linear-gradient(#111c44,#4b5f9f);transition:opacity 1.1s,transform 1.1s,visibility 1.1s}
+#veil.off{opacity:0;transform:scale(1.5);visibility:hidden}
+#veil h1{font:400 clamp(34px,7.4vw,58px)/1.1 Lobster,cursive;margin:0;max-width:14em;text-wrap:balance}
+#veil h1{transition:opacity .3s}#veil.yes h1{opacity:0}
+#hush{margin:0;min-height:2.9em;font-size:24px;max-width:22em;text-wrap:balance}
+#box{width:min(300px,62vw,36vh);overflow:visible}
+#box .all{transform-box:fill-box;transform-origin:50% 100%;animation:hop 3.2s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:none}76%{transform:scale(1.05,.93)}84%{transform:translateY(-16px) scale(.97,1.04)}92%{transform:scale(1.04,.95)}}
+#lid{transform-box:fill-box;transform-origin:90% 100%;transition:transform .7s cubic-bezier(.3,1.5,.6,1)}
+#beam{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.1);transition:.6s}
+.yes #lid{transform:translate(50px,-95px) rotate(42deg)}
+.yes #beam{opacity:1;transform:none}
+.yes .all{animation:none}
+.drop{opacity:0}
+.sad .drop{animation:drop 1.5s ease-in infinite}
+@keyframes drop{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
+#eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+#ask{display:flex;align-items:center;justify-content:center;gap:18px;min-height:132px}
+#ask button{border:0;border-radius:99px;font:400 1em/1 Lobster,cursive;padding:.62em 1.35em;cursor:pointer;white-space:nowrap;transition:font-size .45s cubic-bezier(.3,1.7,.5,1),background .2s}
+#ask button:focus-visible{outline:3px solid #ffc53d;outline-offset:3px}
+#yes{font-size:28px!important;color:#fff6e6;background:#c01f3c;box-shadow:0 6px 0 #7d1025}
+#yes:hover{background:#d72c4b}
+#no{font-size:28px!important;color:#26356e;background:#f4f7ff;box-shadow:0 .2em 0 #9fb0de}
+#no.fly{padding:0;font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols2",sans-serif;pointer-events:none;color:#3f57a6;background:none;box-shadow:none;animation:fly 2.2s ease-in forwards}
+@keyframes fly{to{transform:translate(110px,-75vh) rotate(500deg);opacity:0}}
+#veil i{position:absolute;top:-20px;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,108vh)}}
+.tag{position:fixed;left:0;top:0;border:0;background:none;color:#fff0da;font:inherit;font-size:27px;line-height:1;min-height:44px;padding:0 14px;cursor:pointer;text-shadow:0 1px 6px #3a0710,0 0 2px #3a0710;white-space:nowrap}
+.tag:focus-visible{outline:3px solid #ffe3a1;border-radius:99px}
+.quiet:not(:focus-visible){opacity:0;pointer-events:none}
+dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:6px;padding:clamp(26px,6vw,48px);color:#4a1626;background:#fff6e6;box-shadow:0 24px 70px #1a040c}
+dialog::backdrop{background:#25060fb8}
+dialog[open]{animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(50px) scale(.94)}}
+dialog h1{font:400 clamp(32px,8vw,44px)/1.05 Lobster,cursive;color:#b3202e;margin:0 0 18px;text-wrap:balance}
+dialog h1:focus{outline:0}
+dialog p{margin:0 0 14px}
+dialog .sign{text-align:right;margin-top:22px}
+dialog button{font:400 20px/1 Lobster,cursive;color:#fff6e6;background:#b3202e;border:0;border-radius:99px;min-height:48px;padding:0 28px;cursor:pointer}
+dialog button:hover{background:#8f1724}
+dialog button:focus-visible{outline:3px solid #e2a33a;outline-offset:3px}
+#say{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff6e6;color:#4a1626;border-radius:24px;padding:8px 24px;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+#say.on{opacity:1}
+#say.mum{opacity:0!important}
+.show .tag,.show #radio{visibility:hidden}
+[hidden]{display:none!important}
+#mute{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:48px;height:48px;border:0;border-radius:50%;background:#fff6e6;color:#8f1724;display:grid;place-items:center;cursor:pointer}
+#mute .off,#mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=true] .off{display:inline}
+#radio{position:fixed;left:16px;bottom:16px;width:min(330px,calc(100vw - 32px));max-height:calc(100dvh - 90px);overflow:auto;background:#fff6e6;color:#4a1626;border-radius:16px;padding:14px 16px 16px;box-shadow:0 14px 44px #1a040cb0}
+#radio header{display:flex;justify-content:space-between;align-items:center;font:400 26px/1 Lobster,cursive;color:#1f6b64}
+#radio header b{font-weight:400}
+#rClose{width:44px;height:44px;margin:-6px -8px 0 0;border:0;background:none;color:#4a1626;font:30px/1 sans-serif;cursor:pointer}
+#stations button{display:block;width:100%;min-height:44px;margin-top:6px;padding:4px 14px;text-align:start;font:inherit;font-size:20px;line-height:1.15;border:0;border-radius:10px;background:#f3dfc0;color:#4a1626;cursor:pointer}
+#stations button:hover{background:#ecd0a4}#stations button[aria-pressed=true]{background:#1f6b64;color:#fff6e6}
+#tv iframe{display:block;width:100%;height:200px;border:0;border-radius:10px;margin-top:10px;background:#000}
+#tv p{margin:12px 0 0;font-size:19px;line-height:1.3}#tv a{display:inline-block;padding:10px 0 0;color:#a3152f;font-size:20px}
+#volL{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:20px}#vol{flex:1;min-width:0;height:30px;accent-color:#1f6b64}
+#photo{width:max-content;max-width:calc(100vw - 32px);padding:clamp(12px,3vw,20px);background:#fffdf7}
+#photo figure{margin:0}#pImg{display:block;max-width:100%;max-height:calc(100dvh - 210px);margin:auto}
+#pCap{text-align:center;font-size:32px;line-height:1.2;padding:12px 0 10px}
+#photo nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#photo nav button{font-size:18px;padding:0 18px}
+#mute:focus-visible,#radio button:focus-visible{outline:3px solid #ffc53d;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="veil">
+  <h1>Ты готова увидеть мой подарок?</h1>
+  <svg id="box" viewBox="0 0 300 290" role="img" aria-label="Подарок с личиком">
+    <defs><linearGradient id="gb"><stop stop-color="#e23a55"/><stop offset="1" stop-color="#a3152f"/></linearGradient><linearGradient id="gr"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#e79d2c"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#ffe9a8" stop-opacity="0"/><stop offset="1" stop-color="#ffd76a"/></linearGradient></defs>
+    <ellipse cx="150" cy="276" rx="136" ry="13" fill="#8094cd"/>
+    <g class="all">
+      <path id="beam" d="M50 112L-90-190H390L250 112Z" fill="url(#gl)"/>
+      <rect x="42" y="100" width="216" height="174" rx="14" fill="url(#gb)"/>
+      <path d="M42 114q0-14 14-14H244q14 0 14 14v12H42Z" fill="#7d1025"/>
+      <g fill="#ff9aa9" opacity=".55"><ellipse cx="88" cy="212" rx="17" ry="10"/><ellipse cx="212" cy="212" rx="17" ry="10"/></g>
+      <g id="eyes"><ellipse cx="110" cy="182" rx="11" ry="15" fill="#33060f"/><ellipse cx="190" cy="182" rx="11" ry="15" fill="#33060f"/><circle cx="114" cy="176" r="4.5" fill="#fff"/><circle cx="194" cy="176" r="4.5" fill="#fff"/></g>
+      <path id="brow" d="" stroke="#33060f" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path id="mouth" d="M126 208Q150 234 174 208" stroke="#33060f" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path class="drop" d="M104 202q-9 13 0 17 9-4 0-17Z" fill="#9fdcff"/><path class="drop" style="animation-delay:.7s" d="M197 202q-9 13 0 17 9-4 0-17Z" fill="#9fdcff"/>
+      <g id="lid"><rect x="28" y="74" width="244" height="46" rx="12" fill="#cf2845"/><rect x="128" y="74" width="44" height="46" fill="url(#gr)"/>
+        <path d="M150 72C70-8 40 74 150 72 230-8 260 74 150 72Z" fill="none" stroke="url(#gr)" stroke-width="17" stroke-linejoin="round"/><rect x="134" y="54" width="32" height="26" rx="10" fill="#ffd36b"/></g>
+    </g>
+  </svg>
+  <p id="hush" role="status">Он приехал сквозь снег специально к тебе</p>
+  <div id="ask"><button id="yes" type="button">Да</button><button id="no" type="button">Нет</button></div>
+</div>
+<button class="tag" id="tEnv" type="button" inert>открой меня</button>
+<button class="tag quiet" id="tCake" type="button" inert>задуть или зажечь свечи</button>
+<button class="tag quiet" id="tPop" type="button" inert>хлопушка</button>
+<button class="tag quiet" id="tRadio" type="button" inert>включить радио</button>
+<button class="tag quiet" id="tPhoto" type="button" inert>посмотреть фото</button>
+<div id="say" role="status"></div>
+<button id="mute" type="button" hidden aria-pressed="false" aria-label="Выключить звук"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+
+<section id="radio" hidden aria-label="Радио">
+  <header><b>Радио</b><button id="rClose" type="button" aria-label="Закрыть радио">×</button></header>
+  <div id="stations"></div>
+  <div id="tv" hidden></div>
+  <label id="volL">Громкость <input id="vol" type="range" min="0" max="1" step=".05" value=".55"></label>
+</section>
+
+<dialog id="photo" aria-label="Фото">
+  <figure><img id="pImg" alt=""><figcaption id="pCap"></figcaption></figure>
+  <nav><button id="pPrev" type="button">Назад</button><button id="pNext" type="button">Дальше</button><button id="pClose" type="button">Закрыть</button></nav>
+</dialog>
+
+<dialog id="letter" aria-labelledby="hello">
+  <!-- ТЕКСТ ПИСЬМА: меняйте здесь -->
+  <h1 id="hello" tabindex="-1" autofocus>С Новым 2027 годом, любимая!</h1>
+  <p>Пусть этот год начнётся так же тепло, как этот вечер: с огоньков на ёлке, горячего какао и большого куска торта.</p>
+  <p>2026 год сперва показался мне самым обычным. Но оказалось, что именно он изменил всё, потому что в нём появилась ты.</p>
+  <p>С тобой простые дни стали особенными. Твоя улыбка согревает меня сильнее любого камина, а рядом с тобой мне спокойно, как дома.</p>
+  <p>Спасибо тебе за то, что ты есть. За твоё тепло, за каждый наш разговор, за каждую минуту вместе. Я очень ценю, что ты у меня есть, и никогда не хочу принимать это как должное.</p>
+  <p>Ты та самая, которую я хочу беречь и любить. Я хочу идти дальше только вместе с тобой: встречать новые рассветы, строить планы, смеяться над мелочами и держать тебя за руку, когда бывает трудно.</p>
+  <p>Пусть 2027 год станет нашим. А когда будешь задувать свечи на торте, загадай своё желание. Моё уже сбылось: это ты.</p>
+  <p class="sign">С любовью, Sk1lzzz. (Анонимно)</p>
+  <button id="close" type="button">Вернуться к столу</button>
+</dialog>
+
+<script src="sound.js"></script>
+<script>
+// Вход: «нет» с каждым нажатием уменьшается, «да» растёт, подарок грустнеет
+{
+const $=i=>document.getElementById(i), v=$('veil');
+const STEP=[ // размер «нет», размер «да», рот подарка, слова
+  [22,32,'M130 216Q150 222 170 216','Подарок не расслышал. Ты ведь пошутила?'],
+  [17,36,'M130 218H170','Он так долго выбирал для себя бантик…'],
+  [12,41,'M128 224Q150 206 172 224','Ну вот, теперь он плачет'],
+  [8,46,'M126 228Q150 202 174 228','Кнопка «нет» уже почти замёрзла'],
+  [5,51,'M126 228Q150 202 174 228','Её скоро придётся искать с лупой'],
+  [54,56,'M126 208Q150 234 174 208','«Нет» улетело снежинкой. Остался только один ответ']];
+let n=0,done=false;
+v.insertAdjacentHTML('afterbegin',[...Array(38)].map(()=>{const s=3+Math.random()*6,d=6+Math.random()*9;return `<i style="left:${Math.random()*104-4}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.6};animation-duration:${d}s;animation-delay:${-Math.random()*d}s"></i>`}).join(''));
+const size=(b,p)=>b.style.setProperty('font-size',p+'px','important');
+$('no').onclick=()=>{
+  if(done||n>=STEP.length)return;
+  const [a,b,m,t]=STEP[n++],end=n===STEP.length;
+  size($('yes'),b);size($('no'),a);$('mouth').setAttribute('d',m);$('hush').textContent=t;
+  v.classList.toggle('sad',n>2&&!end);$('brow').setAttribute('d',n>1&&!end?'M94 164L118 154M206 164L182 154':'');
+  if(end){$('no').textContent='❄\uFE0E';$('no').classList.add('fly');$('no').disabled=true;$('yes').textContent='Да!';$('yes').focus({preventScroll:true});
+    setTimeout(()=>$('no').remove(),matchMedia('(prefers-reduced-motion:reduce)').matches?0:2200)}
+};
+// Радио: встроенные мелодии и официальный клип на YouTube
+{
+  const WHAM='E8gmARGvPlI',list=$('stations');let tv=false;
+  const draw=()=>{[...list.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===3?tv:!tv&&snd.song===i));$('tv').hidden=!tv;$('volL').hidden=tv};
+  [...snd.SONGS.map(s=>s.name),'Wham! – Last Christmas'].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;list.append(b);b.onclick=()=>{
+    if(i<3){tv=false;$('tv').replaceChildren();snd.play(i)}
+    else{tv=true;snd.stop();const a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+WHAM;a.target='_blank';a.rel='noopener';a.textContent='Открыть на YouTube';
+      const f=document.createElement('iframe');f.title='Wham! – Last Christmas';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube.com/embed/'+WHAM+'?autoplay=1&playsinline=1&rel=0';$('tv').replaceChildren(f,a)}
+    draw()}});
+  document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI)){const f=$('tv').querySelector('iframe');if(f){const p=document.createElement('p');p.textContent='Здесь плеер закрыт. Он заработает на странице GitHub, а пока песню можно открыть по ссылке:';f.replaceWith(p)}}});
+  snd.onsong=draw;draw();$('vol').oninput=e=>snd.volume(+e.target.value);
+  $('rClose').onclick=()=>{$('radio').hidden=true;if(tv){tv=false;$('tv').replaceChildren();snd.play(0);draw()}};
+  let m=false;$('mute').onclick=()=>{m=!m;snd.mute(m);$('mute').setAttribute('aria-pressed',m);$('mute').setAttribute('aria-label',m?'Включить звук':'Выключить звук')};
+}
+window.gate=new Promise(ok=>{$('yes').onclick=()=>{
+  if(done)return;done=true;snd.start();v.classList.remove('sad');v.classList.add('yes');$('brow').setAttribute('d','');
+  $('mouth').setAttribute('d','M122 204Q150 248 178 204Z');$('hush').textContent='Зажигаем огоньки…';$('ask').style.visibility='hidden';
+  setTimeout(ok,1000);
+}});
+}
+</script>
+<script src="three.min.js"></script>
+<script src="photos.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
